@@ -1,0 +1,1414 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&display=swap');
+
+/* 
+Regular 400
+Medium 500
+SemiBold 600
+ExtraBold 800
+*/
+
+* {
+  box-sizing: border-box; /* во все размеры будут включены падинги и бордеры */
+}
+
+html {
+  overflow-x: hidden; /* делаем запрет прокрута по Х-оси (по-горизонтили) */
+  scroll-behavior: smooth; /* делаем перемещение по странице плавным (скролл) */
+}
+
+body {
+  overflow-x: hidden; /* делаем запрет прокрута по Х-оси (по-горизонтили) */
+  margin: 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 20px;
+  line-height: 163%;
+  letter-spacing: -0.02em;
+  color: #D9D9D9;
+  background-color: #121517;
+}
+
+img {
+  max-width: 100%;  /* можно добавлять всегда и везде, чтоб картинка не выпадала из контента */
+}
+
+h1, h2, h3 {
+  font-weight: 800;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: #D9D9D9;
+  text-decoration: none;
+  transition: opacity 0.3s; /* делаем задержку элементам ссылок при наведении */
+}
+
+button {
+  transition: opacity 0.3s; /* делаем задержку элементам кнопок при наведении */
+  border: none;
+  cursor: pointer;
+}
+
+.text-row {
+  display: flex;
+  align-items: center;
+  gap: 70px;
+  margin-bottom: 60px;
+}
+
+.text-row__title {
+  max-width: 400px;
+  position: relative;
+}
+
+.text-row.text-row--reverse { /* секция 5, сделали противоположное расположение элементов P и H2 и блик */
+  flex-direction: row-reverse;
+}
+
+.text-row__title::before {
+  content: "";
+  position: absolute; /* выводим элемент из своего лежащего места в свободное положение (на текст) */
+  right: 60px;  /* делаем ближе к правой части элемент (на тексте секции 3 c фото) */
+  top: 20px; 
+  z-index: -5; 
+
+  display: block; /* делаем элемент блочным */
+  width: 140px;
+  height: 140px;
+
+  border-radius: 100%;
+  background: linear-gradient(245deg, rgba(35, 114, 73, 0.55) 0%, rgba(53, 198, 107, 0.73) 51.85%);
+  filter: blur(90px);
+}
+
+.text-row__desc {
+  width: 455px;
+}
+
+a:hover, button:hover {
+  opacity: 0.8; /* делаем прозрачность элементам ссылок при наведении */
+}
+
+.container {
+  width: 100%;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 15px;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 37px;
+  letter-spacing: -0.03em;
+}
+
+.text-gradient {  /* делаем общее правило для градиента у элементов */
+  background: linear-gradient(223deg, #237249 0%, #35c66b 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.btn {          /* делаем кнопку-ссылку с текстом SELECT A COFFEE */
+  border-radius: 83px;
+  background: linear-gradient(210deg, #237249 0%, #35c66b 100%);
+  padding: 20px 80px;
+  font-weight: 639;
+  font-size: 24px;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.btn:hover { /* меняем градиент (его тень ровно в другие стороны 210-180=30deg)*/
+  color: #fff;
+  background: linear-gradient(30deg, #237249 0%, #35c66b 100%);
+}
+
+.link {         /* делаем кнопку-ссылку с текстом MORE */
+  padding: 20px 55px;
+  background: #121517;
+  border: 1px solid #dadada;
+  border-radius: 83px;
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  color:#D9D9D9;
+}
+
+.header {
+  padding: 50px 0;
+}
+
+.header .container {  /* обращаемся к классу контейнер внутри хедер */
+  display: flex;
+  align-items: baseline; /* располагаем строку home и соседние прижатыми к низу строки */
+  gap: 95px;
+}
+
+.header__link + .header__link {
+  margin-left: 95px;
+}
+
+.main {
+  margin-top: 30px;
+}
+
+.welcome .container { /* обращаемся к основному элементу и элементу в котором он лежит (секция 1) */
+  display: flex;
+  align-items: center;  /* выровняли по-вертикали */
+  justify-content: space-between;  /* разогнали элементы по разным сторонам в их блоке  */
+}
+
+.title {  /* делаем текст NEW CAFE в первой секции */
+  font-size: 80px;
+  line-height: 90px;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.welcome__desc { /* создали ограничение по размеру блока див с информацией секции 1 (паралельной стаканчику) */
+  max-width: 575px;
+}
+
+.welcome__title {
+  margin-bottom: 55px;
+  position: relative;  /* это делает данный элемент родителем */
+}
+
+.welcome__title::before { /* создали фоновый круглый градтент для первой секции */
+  content: "";
+  position: absolute; /* выводим элемент из своего лежащего места в свободное положение (на текст) */
+  left: 40px;  /* делаем отступ с левой стороны элементу (на тексте секции 1) */
+  top: 80px;
+  z-index: -5; 
+
+  display: block; /* делаем элемент блочным */
+  width: 140px;
+  height: 140px;
+
+  border-radius: 100%;
+  background: linear-gradient(245deg, rgba(35, 114, 73, 0.55) 0%, rgba(53, 198, 107, 0.73) 51.85%);
+  filter: blur(90px);
+}
+
+.welcome__text {
+  margin-bottom: 55px;
+}
+
+.welcome__btns-wrapper {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 55px;
+}
+
+.stats {
+  display: flex;
+  gap: 45px;
+}
+
+
+.stats__item { /* делаем текст под цифрами в первой секции  */
+  width: 126px; /* ширина */
+  line-height: 144%;
+}
+
+.stats__num {        /* делаем цифры в первой секции  */
+  font-size: 62px;
+  line-height: 109%;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.stats__num::after {       /* делаем плюсы в первой секции  */
+  content: "+";
+  background: linear-gradient(223deg, #237249 0%, #35c66b 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.welcome__img-wrapper {
+  padding-right: 60px;
+  position: relative; /* делаем элемент родителем */
+}
+
+.welcome__img-wrapper::before {
+  content: "";
+  width: 860px;
+  height: 620px;
+  position: absolute;
+  right: -230px;
+  bottom: -180px;
+  background: url('images/icons/lines.svg');
+  background-size: contain;
+  background-position: center;
+  z-index: -10;  /* делаем для стакана (в секции 1) полоски на 10 слоёв ниже */
+  background-repeat: no-repeat; /* убираем повтор для фона полосок, чтоб убрать 
+                                точку с экрана секции 1*/
+}
+
+.welcome__img-wrapper::after { /* делаем блюр за стаканчиком */
+  content: "";
+  position: absolute; /* выводим элемент из своего лежащего места в свободное положение (на текст) */
+  right: 130px;  /* делаем отступ с правой стороны элементу (на стакане секции 1) */
+  bottom: 60px;
+  z-index: -5; 
+
+  width: 300px;
+  height: 300px;
+
+  border-radius: 100%;
+  background: linear-gradient(245deg, rgba(35, 114, 73, 0.55) 0%, rgba(53, 198, 107, 0.73) 51.85%);
+  filter: blur(170px);
+}
+
+.welcome__img {
+  width: 470px;
+  animation: moveCup 1.5s infinite alternate ease-in-out; /* moveCup - название анимации
+                                                            indinite - бесконечно, 
+                                                            alternate - в обратную сторону от 100%
+                                                            ease-in-out - медленно начинается,
+                                                                ускор. в середине и замедл. в конце  */
+}
+
+@keyframes moveCup { /* анимация для стаканчика главной страницы */
+  0% {
+    transform: none;
+  }
+  100% {
+    transform: translateY(-40px); /* движение вниз */
+  }
+}
+
+
+.benefits { /* расстояние между секцией 1 и секцией 2 с ракетой */
+  margin-top: 100px;
+  padding-left: 20px; /* отступы для секции с тремя иконками */
+  padding-right: 20px;
+}
+
+.benefits__container {
+  max-width: 1030px;
+  padding-top: 55px;
+  padding-bottom: 25px;
+  border-radius: 46px;
+  position: relative;
+
+  display: flex;
+  justify-content: space-around; /* сделал расстояние между краями класса вдвое меньше чем между элементами (секция 2 иконки)*/
+  background: linear-gradient(230deg, #fff 3.94%, #e5e5e5 64.08%, #fbfbfb 88.62%);
+}
+
+.benefits__container::before { /* создали фоновый круглый градтент для второй секции с 3D штуками */
+  content: "";
+  position: absolute; /* выводим элемент из своего лежащего места в свободное положение (на текст) */
+  left: -30px;  /* делаем отступ с левой стороны элементу (на тексте секции 1) */
+  top: 50px;
+  z-index: -5; 
+
+  width: 250px;
+  height: 250px;
+  border-radius: 100%;
+  background: linear-gradient(245deg, rgba(35, 114, 73, 0.55) 0%, rgba(53, 198, 107, 0.73) 51.85%);
+  filter: blur(100px);
+}
+
+.benefits__container::after {
+  content: "we\Ahave"; 
+  white-space: pre-wrap;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+
+  display: flex;  /* размещаем текст по центру элемента (звёздочки) */
+  align-items: center;
+  justify-content: center;
+
+  width: 230px; /* размер для звёздочки */
+  height: 230px;
+  z-index: 10;
+
+  transform: translate(-50%, -50%);
+
+  font-weight: 500;
+  font-size: 32px;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+
+  background-image: url('images/icons/star.svg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.benefits__item {
+  text-align: center;
+  max-width: 220px;
+}
+
+.benefits__img-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative; /* делаем элемент родителем для 3D иконок в секции 2*/
+  margin-bottom: 30px; /* отступ вниз от 3D иконок до текста */
+}
+
+.benefits__img-wrapper::before { /* создаём зелёные круги за элементами иконок в секции 2 */
+  content: '';
+  display: block;
+  width: 150px;
+  height: 150px;
+  border-radius: 100%;
+  background: linear-gradient(245deg, #237249 0%, #35c66b 100%);
+  box-shadow: 0 4px 41px 0 rgba(0, 0, 0, 0.39);
+}
+
+.benefits__title {
+  font-weight: 500;
+  font-size: 32px;
+  color: #121517;
+  margin-bottom: 15px;
+}
+
+.benefits__desc {
+  color: rgba(18, 21, 23, 0.9)
+}
+
+.benefits__icon {
+  width: 146px; 
+  position: absolute;  /* задали размер иконкам, чтоб они вышли на первый план в расслабленое положение */
+  top: 50%; /* просим картинку стать верхним левым углом относительно центра родителя */
+  left: 50%;
+  z-index: 5;
+  transform: translate(-50%, -50%);
+}
+
+.benefits__heart {
+  top: calc(46% + 10px);
+  left: calc(50% + 5px);
+}
+
+.benefits__rocket {
+  width: 210px;
+  top: calc(46% + 10px);
+  left: calc(50% - 10px);
+}
+
+.benefits__money {
+  width: 210px;
+}
+
+/* НАЧАЛИ СЕКЦИЮ 3 (СЕКЦИЯ С ФОТОГРАФИЯМИ) */
+
+.history {  
+  margin-top: 110px;
+  padding-bottom: 25px;
+}
+
+.history .container { 
+  display: flex;    /* расположили элементы одинаково по центру */
+  align-items: flex-end; /* расположили элементы одинаково по нижней границе */
+  justify-content: space-between; /* чтоб обе части третей секции разъехались по разным сторонам */
+}
+
+.history__img-wrapper {
+  position: relative;
+  display: flex;
+  box-shadow: -14px 26px 65px 0 rgba(0, 0, 0, 0.39);
+}
+
+.history__img-wrapper::before { /* делаем зелёную подложку под фото в секции 3 */
+  content: '';
+  height: 100%;
+  width: 100%;
+  position: absolute;
+  top: 20px;
+  left: -40px;
+  z-index: -10;
+  background: #237249;
+  clip-path: polygon(69% 0, 100% 25%, 100% 100%, 0 100%, 0 0)
+  
+}
+
+.history__img {
+  width: 465px;
+  clip-path: polygon(69% 0, 100% 25%, 100% 100%, 0 100%, 0 0); /* обрезаем угол у фото */
+}
+
+.history__text {
+  max-width: 460px;
+  position: relative;
+}
+
+.history__text::before { /* делаем полоски (в секции 3) */
+  content: "";
+  width: 980px;
+  height: 620px;
+  position: absolute;
+  right: -145px;
+  bottom: -270px;
+  background: url('images/icons/lines.svg');
+  background-size: contain;
+  background-position: center;
+  z-index: -10;  /* делаем (в секции 3) полоски на 10 слоёв ниже */
+  background-repeat: no-repeat; /* убираем повтор для фона полосок, чтоб убрать 
+                                точку с экрана секции 1*/
+  transform: rotate(37deg);
+}
+
+.history__title {
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.history__title::before { /* вспышка в секции 3 над фото */
+  content: "";
+  position: absolute; /* выводим элемент из своего лежащего места в свободное положение (на текст) */
+  right: 60px;  /* делаем ближе к правой части элемент (на тексте секции 3 c фото) */
+  top: 30px; 
+  z-index: -5; 
+
+  display: block; /* делаем элемент блочным */
+  width: 140px;
+  height: 140px;
+
+  border-radius: 100%;
+  background: linear-gradient(245deg, rgba(35, 114, 73, 0.55) 0%, rgba(53, 198, 107, 0.73) 51.85%);
+  filter: blur(90px);
+}
+
+.history__desc {
+  margin-bottom: 55px;
+  line-height: 163%;
+  letter-spacing: -0.02em;
+  color: #D9D9D9;
+}
+
+.history__pic {
+  clip-path: polygon(100% 0, 100% 100%, 0% 100%, 0 25%, 15% 0); /* обрезаем угол у фото */
+}
+
+
+.products {
+  margin-top: 100px;
+}
+
+.card {     /* начали секцию 4 с карточками */
+  position: relative;
+  width: 270px;
+  text-align: center; /* центрируем всю карточку сразу */
+  padding: 50px 30px 30px; /* отступ 50 сверху 30 слева и справа, 30 снизу */
+  background-color: #121517;
+  border-radius: 30px; /* делаем закругление блоку (рамке) */
+}
+
+.card::before { /* делаем рамку для товаров стаканчиков */
+  content: '';
+  position: absolute;
+  inset: -2px; /* делаем рамку для товаров стаканчиков снаружи блока, а не внутри */
+  background: rgb(218, 218, 218);
+  background: linear-gradient(110deg, rgba(218, 218, 218, 0.7) 0%, 
+  rgba(218, 218, 218, 0.2) 42%, rgba(218, 218, 218, 0.7) 100%); /* делаем градиент для рамки 
+  (прямоугольника) */
+  border-radius: 30px; /* делаем закругление прямоугольнику (рамке) */
+  z-index: -5; /* делаем весь прямоугольник на пару слоёв ниже и получаем рамку */
+}
+
+.card:hover::before { 
+  background: rgb(35, 114, 73);
+  background: linear-gradient(240deg, rgba(35, 114, 73, 1) 0%, 
+  rgba(53, 198, 107, 1) 100%); /* делаем градиент ЗЕЛЁНЫМ ПРИ НАВЕДЕНИИ для рамки 
+  (карточек стаканов) */
+}
+
+.card:hover .card__img { 
+  transform: translateY(-5px); /* делаем так, чтоб стаканчик приподнимался вверх при наведении */
+}
+
+.products__cards {
+  display: flex;
+  gap: 50px;
+  justify-content: center;
+  flex-wrap: wrap; /* разрешаем перенос для карточек товаров, когда им это будет необходимо */
+}
+
+.card__img-wrapper {
+  position: relative;
+margin-bottom: 30px;
+}
+
+.card__img-wrapper::before { /* создаём зелёные круги за элементами иконок в секции 2 */
+  content: '';
+  display: inline-block;
+  width: 190px;
+  height: 190px;
+  border-radius: 100%;
+  background: linear-gradient(245deg, #237249 0%, #35c66b 100%);
+  box-shadow: 0 4px 41px 0 rgba(0, 0, 0, 0.39);
+}
+
+.card__img { /* сделали тень для картинки */
+  position: absolute;
+  top: -30px;
+  left: 5px;
+  width: 180px;
+  filter: drop-shadow(0 4px 46px rgba(0, 0, 0, 0.48));
+  transition: transform 0.5s; /* сделали скорость изменения положения для картинки стаканчиков 
+  при наведении */
+}
+
+.card__title {
+  font-weight: 500px;
+  font-size: 32px;
+  line-height: 163%;
+  color: #fff;
+}
+
+.card__desc {
+  margin-bottom: 15px;
+}
+
+.card__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 25px;
+
+}
+
+.card__btn {
+  width: 100%;
+  font-size: 17px;
+  padding: 15px 0;
+}
+
+.card__price {
+  font-weight: 500;
+  font-size: 32px;
+  color: #fff;
+}
+
+.events {
+  margin-top: 100px;
+}
+
+.event {
+  padding: 45px 30px 20px; /* делаем отступ сверху, слева/справа и снизу для наполнения на фотографиях */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  border-radius: 30px;
+}
+
+.event__title { /* делаем текст на иконках секции 5 */
+  margin-bottom: 50px;
+  font-weight: 500;
+  max-width: 294px ;
+  font-size: 32px;
+  line-height: 109%;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.event__btn {
+  padding: 20px 50px;
+  display: inline-block;
+}
+
+.events__inner-wrapper { /* создали гриды */
+  display: grid;
+  gap: 25px; /* отступ между всеми фото */
+  grid-auto-rows: 260px; /* дали размер для гридов */
+  grid-template-columns: 1fr 0.5fr 0.5fr 1fr; /* дали пропорции для колонок */
+  grid-template-areas: "price price kitchen kitchen" /* дали названия для колонок гридов */
+  "free socials socials choose";
+  position: relative;
+}
+
+.events__inner-wrapper::before { /* делаем (в секции 5) полоски */
+  content: "";
+  width: 860px;
+  height: 620px;
+  position: absolute;
+  left: -610px;
+  top: -410px;
+  transform: rotate(410deg);
+  background: url('images/icons/lines.svg');
+  background-size: contain;
+  background-position: center;
+  z-index: -10;  /* делаем для картинок (в секции 5) полоски на 10 слоёв ниже */
+  background-repeat: no-repeat; /* убираем повтор для фона полосок */
+}
+
+.events__inner-wrapper::after { /* серая вспышка в секции 5 за фотографиями */
+  content: "";
+  position: absolute; /* выводим элемент из своего лежащего места в свободное положение (на текст) */
+  bottom: -50px;  /* делаем ближе к нижней части элемент */
+  right: 50%; 
+  z-index: -5; 
+
+  display: block; /* делаем элемент блочным */
+  width: 320px;
+  height: 270px;
+  background-color: rgba(217, 217, 217, 0.2);
+  filter: blur(100px);
+
+  border-radius: 100%; /* сделали элемент круглым */
+}
+
+.event--price { 
+  background-image: url('images/events/1.png');
+  grid-area: price; /* дали имя для грида */
+}
+
+.event--kitchen {
+  background-image: url('images/events/2.png');
+  grid-area: kitchen; /* дали имя для грида */
+}
+
+.event--free {
+  background-image: url('images/events/3.png');
+  grid-area: free;
+}
+
+.event--social {
+  background-image: url('images/events/4.png');
+  grid-area: socials;
+}
+
+.event--choose {
+  background-image: url('images/events/5.png');
+  grid-area: choose;
+}
+
+
+.contacts {           /* СЕКЦИЯ 6  */
+  padding-top: 110px;
+  overflow: hidden; /* всё, что вылазит из секции - обрезается */
+  padding-bottom: 100px; /* отступ для секции вниз  */
+}
+
+.contacts .container {
+  display: flex;
+  justify-content: space-between;
+}
+
+.contacts__text {
+  width: 390px;
+}
+
+.contacts__img-wrapper {
+  position: relative;
+}
+
+.contacts__img-wrapper::before { /* вспышка в секции 6 за фото */
+  content: "";
+  position: absolute; /* выводим элемент из своего лежащего места в свободное положение */
+  left: -50px;  /* делаем ближе к левой части элемент */
+  top: 30px; 
+  z-index: -5; 
+
+  display: block; /* делаем элемент блочным */
+  width: 120px;
+  height: 120px;
+
+  border-radius: 100%;
+  background: linear-gradient(245deg, rgba(35, 114, 73, 0.55) 0%, rgba(53, 198, 107, 0.73) 51.85%);
+  filter: blur(90px);
+}
+
+.contacts__img-wrapper::after { /* делаем (в секции 6) полоски */
+  content: "";
+  width: 920px;
+  height: 670px;
+  position: absolute;
+  right: -245px;
+  bottom: -360px;
+  background: url('images/icons/lines.svg');
+  background-size: contain;
+  background-position: center;
+  z-index: -15;  /* делаем полоски на 15 слоёв ниже */
+  background-repeat: no-repeat; /* убираем повтор для фона полосок */
+  transform: rotate(17deg);
+
+}
+
+.contacts__title {
+  margin-bottom: 50px;
+}
+
+.contacts__desc {
+  margin-bottom: 50px;
+  position: relative;
+}
+
+.contacts__desc::before { /* создали фоновый круглый градтент для 6 секции */
+  content: "";
+  position: absolute; /* выводим элемент из своего лежащего места в свободное положение (на текст) */
+  left: 80px;  /* делаем отступ с левой стороны элементу (на тексте секции 6) */
+  top: 20px;
+  z-index: -5; 
+
+  display: block; /* делаем элемент блочным */
+  width: 100px;
+  height: 100px;
+
+  border-radius: 100%;
+  background: linear-gradient(245deg, rgba(35, 114, 73, 0.55) 0%, rgba(53, 198, 107, 0.73) 51.85%);
+  filter: blur(90px);
+}
+
+.contacts__phone {
+  font-weight: 500;
+  font-size: 32px;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.contacts__phone::before { /* BEFORE - это значит ДО (до элемента, например) делаем иконку телефона */
+  content: '';
+  width: 45px;
+  height: 45px;
+  background-image: url('images/icons/phone.png');
+  background-size: contain; /* чтоб она полностью помещалась в те размеры, которые мы указали */
+  background-position: center; /* чтоб она была по центру */
+}
+
+.contacts__img-inner-wrapper {
+  position: relative; /* сделели элемент родителем для нижнего элемента */
+  padding-right: 35px;
+}
+
+.contacts__img-inner-wrapper::before { /* сделели элемент зеленой подложки для фото 6 секции */
+  content: '';
+  width: calc(100% - 35px); /* сделели отступ зеленой подложки снизу слева для фото  */
+  height: 100%;
+  position: absolute;
+  bottom: -15px;
+  right: 0;
+  z-index: -10;
+  clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%, 0 26%);
+  background: #237249;
+}
+
+.contacts__img-inner-wrapper::after {
+  content: "we\Ahave"; 
+  white-space: pre-wrap;
+  position: absolute;
+  top: 55px;
+  left: 30px;
+
+  display: flex;  /* размещаем текст по центру элемента (звёздочки) */
+  align-items: center;
+  justify-content: center;
+  width: 250px; /* размер для звёздочки */
+  height: 250px;
+  z-index: 10;
+
+  transform: translate(-50%, -50%);
+  font-weight: 500;
+  font-size: 38px;
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+
+  background-image: url('images/icons/star.svg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.contacts__img {
+  width: 350px;
+  clip-path: polygon(30% 0, 100% 0, 100% 100%, 0 100%, 0 26%); /* обрезаем картинку в секции 6 */
+}
+
+
+.footer {       /* СЕКЦИЯ 7 FOOTER */
+  background-color: #0b0c0d;
+  padding: 40px 0; /* отступ сверху снизу 40 слева справа 0 */
+}
+
+.footer__row {
+  display: flex; /* выровняли в ряд */
+  justify-content: space-between; /* чтоб разъехалось по краям */
+  align-items: flex-start;
+  margin-bottom: 35px;
+}
+
+.footer__phone {
+  font-weight: 500;
+  font-size: 26px;
+}
+
+.footer__nav {
+  display: flex; /* выровняли в ряд */
+  gap: 80px; /* расстояние между колонками */
+}
+
+.footer__up-link {
+  position: relative;
+  width: 85px;
+  height: 85px;
+  align-items: center;
+  justify-content: center;
+  display: inline-flex;
+  
+  border-radius: 30px;
+  border: 1.5px solid transparent; /* полтора пикселя прозрачная рамка и ниже даём ей цвета */
+  background: linear-gradient(#0b0c0d, #0b0c0d) padding-box, /* фон черный для кнопки*/
+              linear-gradient(-30deg, #237249, #35c66b) border-box; /* обводка для черного фона кнопки */
+}
+
+.footer__up-link::before { /* делаем рамку для кноки в FOOTER */
+  content: '';
+  position: absolute;
+  inset: -2px; /* делаем рамку снаружи блока, а не внутри */
+  background: rgb(218, 218, 218);
+  background: linear-gradient(110deg, #237249 0%, #237249 42%, #237249 100% ); /* делаем градиент для рамки 
+  (прямоугольника) */
+  border-radius: 30px; /* делаем закругление прямоугольнику (рамке) */
+  z-index: -5; /* делаем весь прямоугольник на пару слоёв ниже и получаем рамку */
+}
+
+.footer__nav-col {
+  display: flex; /* выровняли в ряд */
+  flex-direction: column; /* чтоб элементы были в колонку */
+}
+
+.footer__arrow {
+  height: 35px;
+}
+
+.footer__nav-link {
+  letter-spacing: -0.01em;
+  color: rgba(187, 179, 179, 0.43);
+}
+
+.footer__nav-link:first-child { /* только первые элементы по своему классу */
+  color: #bbb3b3;
+}
+
+
+@media (max-width: 1140px) {
+  
+  .benefits__container::after {
+    left: 50px;
+  }
+
+  .welcome__img-wrapper {
+    padding-right: 0;
+  }
+
+  .events__inner-wrapper {
+    grid-template-columns: 1fr 1fr; /* задали ширину для колонок гридов */
+    grid-template-areas: 'price price' /* задали новый порядок для гридов */
+                         'free socials'
+                         'kitchen choose';
+  }
+}
+
+
+@media (max-width: 1000px) {
+  
+  .footer__nav {
+    gap: 40px;
+  }
+
+  .welcome__img {
+    width: 280px;
+  }
+
+  .welcome .container {
+    flex-direction: column-reverse; /* задали позицию в обратную колонку, первый стакан и далее текст */
+    gap: 30px;
+  }
+
+  .welcome__img-wrapper::before { /* задали новый размер полоскам в секции 1 */
+    width: 550px;
+    height: 550px;
+    position: absolute;
+    right: -150px;
+    bottom: -150px;
+  }
+
+  .history {
+    text-align: center;
+  }
+
+  .history .container {
+    flex-direction: column; /* задали позицию в колонку, для картинок секции 3 */
+    align-items: center;
+    gap: 60px;
+  }
+
+  .history__img {
+    width: 450px;
+    height: 400px;
+    object-fit: cover; /* чтоб размеры картинки изменились пропорционально */
+  }
+
+  .history__text::before { /* поменяли в 3 секции ширину линий */
+    right: -255px;
+  }
+
+  .text-row {
+    flex-direction: column; /* центрируем текст после саканчиков */
+    gap: 30px;
+    text-align: center;
+  }
+
+  .text-row.text-row.text-row--reverse { /* делаем текст после саканчиков в колонку */
+    flex-direction: column;
+  }
+
+  .text-row__title::before { /* делаем вспшки слева */
+    right: auto;
+    left: 10px;
+  }
+
+  .hide-text-mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+
+  .contacts {
+    text-align: center;
+  }
+  
+  .contacts .container { /* меняем положение секции 6 (перед footer) */
+    flex-direction: column-reverse;
+    align-items: center; /* делаем все элементы по-центру секции 6 (перед footer) */
+    gap: 50px;
+  }
+
+  .contacts__img { /* меняем размер картинке в секции 6 (перед footer) */
+    width: 450px;
+    height: 340px;
+    object-fit: cover; /* чтоб размеры картинки изменились пропорционально */
+  }
+
+  .contacts__img-inner-wrapper::after { /* меняем положение звёздочки в секции 6 (перед footer) */
+    left: auto;
+    right: -190px;
+    top: 0;
+  }
+
+  .contacts__img-wrapper::after { /* меняем положение линий в секции 6 (перед footer) */
+    transform: rotate(33deg);
+    bottom: -240px;
+  }
+
+  .footer__row {
+    flex-wrap: wrap; /* разрешаем перенос элементам, если не помещаются */
+    align-items: center;
+    row-gap: 40px;
+    margin-bottom: 40px; /* делаем отступ до номера телефона в footer */
+  }
+
+  .footer__nav {
+    width: 100%; /* просим элемент занять 100% размер */
+    order: 1; /* для того, чтоб элемент был в самом конце */
+    flex-wrap: wrap; /* разрешаем перенос элементам, если не помещаются */
+    gap: 30px;
+  }
+
+  .footer__nav-col { /* обращаемся к колонкам */
+    width: calc(50% - 15px); /* отнимаем по 15 пикселей у каждой колонки */
+  }
+
+  .events__inner-wrapper::before {
+    content: none; /* убрали линии перед гридами */
+  }
+}
+
+@media (max-width: 740px) {
+
+  .body {
+    font-size: 14px;
+  }
+
+  .header {
+    padding: 35px 0; /* cлева справа по нулям, сверху снизу 35 */
+  }
+
+  .title {
+    font-size: 48px;
+  }
+
+  .btn {
+    font-size: 16px;
+    padding: 15px 50px;
+    border-radius: 55px;
+  }
+
+  .link {
+    font-size: 16px;
+    padding: 15px 35px;
+    border-radius: 55px;
+  }
+
+  .welcome {
+    margin-top: 10px;
+  }
+
+  .welcome__title {
+    max-width: 350px; /* для первого заголовка */
+    margin-bottom: 35px; 
+  }
+
+  .welcome__text {
+    margin-bottom: 35px;
+  }
+
+  .header__logo {
+    font-size: 22px;
+  }
+
+  .header .container {
+    gap: 20px;
+    justify-content: space-between; /* разделем на разные стороны */
+  }
+
+  .header__link + .header__link {
+    margin-left: 30px;
+  }
+
+  .welcome__img { /* уменьшаем стакан в первой секции */
+    width: 250px;
+  }
+
+  .welcome__img-wrapper::after { /* меняем размер вспышки в первой секции за стаканом */
+    right: 90px;
+    bottom: 80px;
+    width: 130px;
+    height: 130px;
+    filter: blur(60px);
+  }
+
+  .welcome__img-wrapper::before { /* меняем размер полосок в первой секции */
+    width: 420px;
+    height: 420px;
+    right: -100px;
+    bottom: -100px;
+  }
+
+  .welcome__title::before { /* меняем размеры вспышке первой секции на тексте */
+    left: 140px;
+    top: 30px;
+    height: 80px;
+    width: 80px;
+    filter: blur(50px);
+  }
+
+  .welcome__btns-wrapper {
+    margin-bottom: 35px; /* расстояние делаем меньше между кнопками и цифрами в 1 секции */
+    gap: 10px; /* расстояние между кнопками */
+  }
+
+  .stats {
+    gap: 30px;
+  }
+
+  .stats__num {
+    font-size: 40px;
+  }
+
+  .stats__item {
+    width: 85px; /* ширина для текста под цифрами в первой секции, чтоб они переносились */
+  }
+
+  .benefits {
+    margin-top: 65px;
+  }
+
+  .benefits__container { /* секция 2 с белым фоном */
+    flex-direction: column;
+    align-items: center;
+    max-width: 220px;
+    border-radius: 25px;
+    padding: 20px;
+    gap: 25px;
+  }
+
+  .benefits__container::after { /* меняем размер звёздочки во 2 секции */
+    width: 120px;
+    height: 120px;
+    font-size: 18px;
+    left: 10px;
+  }
+
+  .benefits__container::before { /* меняем размер блюра во 2 секции за белым фоном */
+    left: auto;
+    right: -10px;
+    top: -10px;
+    width: 100px;
+    height: 100px;
+    filter: blur(40px);
+  }
+
+  .benefits__icon {
+    width: 85px;
+  }
+
+  .benefits__img-wrapper {
+    margin-bottom: 15px;
+  }
+
+  .benefits__img-wrapper::before { /* изменили размеры для фоновых кружков во 2 секции */
+    width: 87px;
+    height: 87px;
+  }
+
+  .benefits__heart {
+    top: calc(50% + 3px);
+    left: calc(50% + 3px);
+  }
+
+  .benefits__rocket {
+    width: 125px;
+  }
+
+  .benefits__money {
+    width: 120px;
+  }
+
+  .benefits__title {
+    font-size: 18px;
+    margin-bottom: 5px;
+  }
+
+  .benefits__item {
+    max-width: 140px;
+  }
+
+  .history {
+    margin-top: 60px;
+    padding-bottom: 0; /* обнулили отступ от картинок секции 3 до секции 4*/
+  }
+
+  .history__img {
+    width: 340px;
+    height: 270px;
+  }
+
+  .history__img-wrapper::before { /* меняем размер для зелёной подложки фото 3 секции */
+    top: 15px;
+    left: -35px;
+  }
+
+  .history .container {
+    gap: 40px;
+  }
+
+  .history__title {
+    margin-bottom: 35px;
+  }
+
+  .history__desc {
+    margin-bottom: 35px;
+  }
+
+  .products {
+    margin-top: 65px; /* задали отступ от секции 4 до секции 3 */
+  }
+
+  .card {
+    width: 185px;
+    padding: 20px;
+    padding-top: 40px;
+  }
+
+  .card__img {
+    width: 115px;
+    left: 5px;
+  }
+
+  .card__img-wrapper {
+    margin-bottom: 10px;
+  }
+
+  .card__img-wrapper::before { /* элемент кружков в карточках товаров */
+    width: 120px;
+    height: 120px;
+  }
+
+  .card__title {
+    font-size: 22px;
+  }
+
+  .card__price {
+    font-size: 22px;
+  }
+
+  .card__btn {
+    font-size: 14px;
+    padding: 10px, 0;
+  }
+
+  .card__row {
+    margin-bottom: 15px;
+  }
+
+  .products__cards {
+    gap: 25px 15px;
+  }
+
+  .events {
+    margin-top: 85px;
+  }
+
+  .text-row {
+    margin-bottom: 40px;
+  }
+
+  .event__title {
+    margin-left: auto; /* центрируем элемент */
+    margin-right: auto; /* центрируем элемент */
+    font-size: 18px;
+    max-width: 160px;
+    margin-bottom: 25px;
+  }
+
+  .event__btn {
+    font-size: 14px;
+    padding: 10px 30px;
+  }
+
+  .event {
+    padding: 20px 5px;
+    text-align: center;
+  }
+
+  .events__inner-wrapper {
+    grid-auto-rows: auto;
+    grid-template-columns: 1fr 1fr; /* сделали 2 колонки в гридах */
+    gap: 15px 25px; /* между рядами и между колонками */
+    grid-template-areas: 'price price' /* задали новый порядок для гридов */
+                         'free socials'
+                         'kitchen kitchen';
+  }
+
+  .event--choose {
+    display: none;
+  }
+
+  .text-row__desc {
+    width: auto;
+    max-width: 450px;
+  }
+
+  .contacts {
+    padding-top: 90px;
+    padding-bottom: 40px;
+  }
+
+  .contacts__img {
+    width: 340px;
+    height: 240px;
+  }
+
+  .contacts__img-wrapper::after { /* линии в секци 6 */
+    width: 630px;
+    height: 630px;
+    right: -135px;
+    bottom: -260px;
+  }
+  
+  .contacts__img-wrapper::before { /* зелёная вспышка в секци 6 за фото */
+    left: auto;
+    right: -50px;
+    top: 80px;
+    filter: blur(60px); 
+  }
+
+  .contacts__img-inner-wrapper::after { /* заёздочка в секци 6 */
+    width: 200px;
+    height: 200px;
+    font-size: 28px;
+    right: -140px;
+  }
+
+  .contacts__img-inner-wrapper::before { /* зелёная подложка за фото в секции 6 */
+    bottom: -15px;
+  }
+
+  .contacts__title {
+    margin-bottom: 40px;
+  }
+
+  .contacts__text {
+    width: auto;
+    max-width: 390px;
+  }
+
+  .contacts__desc {
+    margin-bottom: 40px;
+  }
+
+  .contacts__desc::before{
+    content: none;
+  }
+
+  .contacts__phone {
+    font-size: 20px;
+    justify-content: center;
+  }
+
+  .contacts__phone::before {
+    width: 30px;
+    height: 30px;
+  }
+
+  .footer {
+    padding: 20px 0;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .footer__up-link {
+    width: 55px;
+    height: 55px;
+    border-radius: 18px;
+  }
+
+  .footer__arrow {
+    height: 27px;
+  }
+
+  .footer__phone {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 500px) {
+  
+  .history__text::before {
+    width: 550px;
+    height: 550px;
+    right: -45px;
+    bottom: -240px;
+  }
+}
+
+@media (max-width: 400px) {
+
+  .header__link + .header__link {
+    margin-left: 15px;
+  }
+
+  .btn {
+    padding-left: 30px;
+    padding-right: 30px;
+  }
+}
